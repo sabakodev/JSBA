@@ -18,6 +18,10 @@ const nextConfig: NextConfig = {
 			},
 			{
 				protocol: 'https',
+				hostname: 'cdn.sabako.id',
+			},
+			{
+				protocol: 'https',
 				hostname: 'secure.gravatar.com',
 			},
 		]
