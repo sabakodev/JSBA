@@ -1,3 +1,6 @@
+/** Cache tag on every WordPress GraphQL fetch; purged by POST /api/revalidate. */
+export const WP_CACHE_TAG = "wordpress"
+
 interface GraphQLResponse<T> {
 	data: T
 	errors?: { message: string }[]
@@ -28,7 +31,8 @@ export async function fetchGraphQL<T>(
 		body: JSON.stringify({ query, variables }),
 		next: {
 			revalidate: options?.revalidate ?? 3600,
-			tags: options?.tags,
+			// Every WordPress fetch carries WP_CACHE_TAG so /api/revalidate can purge it on publish/update
+			tags: [WP_CACHE_TAG, ...(options?.tags ?? [])],
 		},
 	})
 
