@@ -21,6 +21,11 @@ const nextConfig: NextConfig = {
 				hostname: 'cdn.sabako.id',
 			},
 			{
+				// WordPress media offloaded to B2 (S3-Uploads) for jsba.sabako.id
+				protocol: 'https',
+				hostname: 'cdn.basilius.or.id',
+			},
+			{
 				protocol: 'https',
 				hostname: 'secure.gravatar.com',
 			},

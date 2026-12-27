@@ -33,17 +33,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 			images: post.featuredImage.node.sourceUrl,
 		},
 		publisher: `Gereja Orthodox Indonesia Parokia ${t('saintName')}`,
-		authors: [{
-			name: post.author.node.name
-		}],
+		authors: post.author?.node ? [{ name: post.author.node.name }] : undefined,
 	}
 }
 
 export default async function Page({ params }: Props) {
-	const { slug } = await params
+	const { locale, slug } = await params
 	const post = await getPostBySlug(slug)
 
 	if (!post) notFound()
+
+	const t = await getTranslations({ locale, namespace: 'global' })
 
 	// Get related posts from the first category
 	const skipFilter = ['uncategorized', 'featured']
@@ -74,8 +74,8 @@ export default async function Page({ params }: Props) {
 				title={post.title}
 				category={post.categories.nodes[0]?.name}
 				date={post.date}
-				author={post.author.node.name}
-				avatarUrl={post.author.node.avatar?.url}
+				author={post.author?.node?.name ?? t('saintName')}
+				avatarUrl={post.author?.node?.avatar?.url}
 				readingTime={getReadingTime(post.content)}
 			/>
 			<FeaturedImage

@@ -82,6 +82,7 @@ export interface Post {
 			slug: string
 		}[]
 	}
+	// null when the WP post has no valid author (post_author 0)
 	author: {
 		node: {
 			name: string
@@ -89,7 +90,7 @@ export interface Post {
 				url: string
 			}
 		}
-	}
+	} | null
 }
 
 export interface PostsSlugResponse {
